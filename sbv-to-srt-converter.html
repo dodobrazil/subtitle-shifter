@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBV to SRT Converter (YouTube Captions) - Free, Private</title>
+<meta name="description" content="Convert YouTube SBV caption files to SRT or VTT, or turn SRT into SBV, in your browser. Free, no upload, handles non-UTF-8 files.">
+<link rel="canonical" href="https://dodobrazil.github.io/subtitle-shifter/sbv-to-srt-converter.html">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an SBV file?", "acceptedAnswer": {"@type": "Answer", "text": "SBV is the plain-text caption format YouTube Studio exports. Each cue is a time line such as 0:00:01.000,0:00:03.500 followed by the text and a blank line. It has no cue numbers and no styling."}}, {"@type": "Question", "name": "How do I convert SBV to SRT?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the .sbv file or paste its text, keep the target on SRT and press Download. Cues are numbered and the dot before the milliseconds becomes a comma. Nothing is uploaded."}}, {"@type": "Question", "name": "Can I convert SRT to SBV to upload to YouTube?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Load the SRT file, set the target to SBV and download. YouTube also accepts SRT and VTT directly, so SBV is only needed if you prefer that format."}}, {"@type": "Question", "name": "Is any styling lost?", "acceptedAnswer": {"@type": "Answer", "text": "SBV carries only timing and text, so nothing is lost going from SBV to SRT. Going from VTT to SBV drops cue settings such as position and align."}}, {"@type": "Question", "name": "Why do accented letters look wrong?", "acceptedAnswer": {"@type": "Answer", "text": "The source file may not be UTF-8. Choose the matching Encoding before converting; the output is always UTF-8."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs in your browser with JavaScript and your file never leaves your device."}}]}</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>SBV to SRT Converter</h1>
+  <p class="lead">Convert YouTube SBV captions to SRT or WebVTT, or SRT/VTT back to SBV. Runs in your browser; your file is never uploaded. Other formats? See the <a href="srt-to-vtt-converter.html">SRT/VTT converter</a>.</p>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="c1">
+    <h2 id="c1">Convert</h2>
+    <div class="row">
+      <input type="file" id="file" accept=".sbv,.srt,.vtt,.txt,text/vtt,text/plain" aria-label="Subtitle file">
+      <label>Encoding <select id="encoding"><option value="auto">Auto-detect</option></select></label>
+      <label>Convert to <select id="target"><option value="srt">SRT (.srt)</option><option value="vtt">WebVTT (.vtt)</option><option value="sbv">YouTube SBV (.sbv)</option></select></label>
+    </div>
+    <textarea id="input" rows="8" spellcheck="false" placeholder="Paste SBV, SRT or WebVTT here, or choose a file above" aria-label="Input"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="convert">Convert</button>
+      <button type="button" id="download" class="primary">Download</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <textarea id="output" rows="8" readonly spellcheck="false" aria-label="Result"></textarea>
+  </section>
+
+  <section class="prose" aria-labelledby="how">
+    <h2 id="how">How to convert SBV to SRT</h2>
+    <ol>
+      <li>Download your captions from YouTube Studio (Subtitles, then the three-dot menu, then .sbv), or paste the text here.</li>
+      <li>Choose the .sbv file. The format is detected automatically.</li>
+      <li>Leave "Convert to" on SRT, or pick WebVTT or SBV, then press Download.</li>
+    </ol>
+    <p>What changes: SBV time lines look like <code>0:00:01.000,0:00:03.500</code> and cues are not numbered. SRT numbers each cue and writes <code>00:00:01,000 --&gt; 00:00:03,500</code>. Text and timing stay the same.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq">
+    <h2 id="faq">FAQ</h2>
+    <details><summary>What is an SBV file?</summary><p>SBV is the plain-text caption format YouTube Studio exports. Each cue is a time line such as 0:00:01.000,0:00:03.500 followed by the text and a blank line. It has no cue numbers and no styling.</p></details>
+    <details><summary>How do I convert SBV to SRT?</summary><p>Choose the .sbv file or paste its text, keep the target on SRT and press Download. Cues are numbered and the dot before the milliseconds becomes a comma. Nothing is uploaded.</p></details>
+    <details><summary>Can I convert SRT to SBV to upload to YouTube?</summary><p>Yes. Load the SRT file, set the target to SBV and download. YouTube also accepts SRT and VTT directly, so SBV is only needed if you prefer that format.</p></details>
+    <details><summary>Is any styling lost?</summary><p>SBV carries only timing and text, so nothing is lost going from SBV to SRT. Going from VTT to SBV drops cue settings such as position and align.</p></details>
+    <details><summary>Why do accented letters look wrong?</summary><p>The source file may not be UTF-8. Choose the matching Encoding before converting; the output is always UTF-8.</p></details>
+    <details><summary>Are my files uploaded?</summary><p>No. The conversion runs in your browser with JavaScript and your file never leaves your device.</p></details>
+  </section>
+  <section class="prose"><p>Related: <a href="./">Subtitle shifter, framerate and drift fixer</a>, <a href="srt-to-vtt-converter.html">SRT to VTT converter</a>, <a href="vtt-to-srt-converter.html">VTT to SRT converter</a>, <a href="srt-to-txt-converter.html">SRT to TXT</a>.</p></section>
+</main>
+<footer class="wrap foot"><p>Free, no sign-up, no tracking. Files stay on your device.</p></footer>
+<script src="subtitles.js"></script>
+<script src="convert.js"></script>
+</body>
+</html>

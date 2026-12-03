@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTT to SRT Converter (WebVTT to SRT) - Free, Private</title>
+<meta name="description" content="Convert WebVTT (.vtt) subtitles to SRT in your browser. Free, no upload, handles non-UTF-8 files, drops cue settings cleanly.">
+<link rel="canonical" href="https://dodobrazil.github.io/subtitle-shifter/vtt-to-srt-converter.html">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert VTT to SRT?", "acceptedAnswer": {"@type": "Answer", "text": "Choose the .vtt file or paste its text, keep the target on SRT and press Download. The WEBVTT header is removed, cues are numbered and dots in timestamps become commas. Nothing is uploaded."}}, {"@type": "Question", "name": "What happens to NOTE, STYLE and cue settings?", "acceptedAnswer": {"@type": "Answer", "text": "NOTE, STYLE and REGION blocks are skipped, and cue settings such as align, position and line are dropped because SRT cannot store them. Text and timing are kept."}}, {"@type": "Question", "name": "Are cue identifiers kept?", "acceptedAnswer": {"@type": "Answer", "text": "Cues are renumbered 1, 2, 3 in time order as SRT expects, so original VTT identifiers are replaced."}}, {"@type": "Question", "name": "Do short timestamps like 01:02.500 work?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. WebVTT allows the hour part to be omitted; the converter writes full 00:01:02,500 timestamps in the SRT."}}, {"@type": "Question", "name": "Why do accented letters look wrong?", "acceptedAnswer": {"@type": "Answer", "text": "The source file may not be UTF-8. Choose the matching Encoding before converting; the output is always UTF-8."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The conversion runs in your browser with JavaScript and your file never leaves your device."}}]}</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>VTT to SRT Converter</h1>
+  <p class="lead">Convert WebVTT subtitles to SRT in one step. Runs in your browser; your file is never uploaded. Need the other direction? Use the <a href="srt-to-vtt-converter.html">SRT to VTT converter</a>.</p>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="c1">
+    <h2 id="c1">Convert</h2>
+    <div class="row">
+      <input type="file" id="file" accept=".vtt,.srt,.sbv,.txt,text/vtt,text/plain" aria-label="Subtitle file">
+      <label>Encoding <select id="encoding"><option value="auto">Auto-detect</option></select></label>
+      <label>Convert to <select id="target"><option value="srt">SRT (.srt)</option><option value="vtt">WebVTT (.vtt)</option><option value="sbv">YouTube SBV (.sbv)</option></select></label>
+    </div>
+    <textarea id="input" rows="8" spellcheck="false" placeholder="Paste WebVTT here, or choose a .vtt file above" aria-label="Input"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="convert">Convert</button>
+      <button type="button" id="download" class="primary">Download</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <textarea id="output" rows="8" readonly spellcheck="false" aria-label="Result"></textarea>
+  </section>
+
+  <section class="prose" aria-labelledby="how">
+    <h2 id="how">How to convert VTT to SRT</h2>
+    <ol>
+      <li>Choose your .vtt file, or paste the WebVTT text into the box.</li>
+      <li>Leave "Convert to" on SRT.</li>
+      <li>Press Download. The file keeps the original name with the .srt extension.</li>
+    </ol>
+    <p>What changes: the <code>WEBVTT</code> header goes away, each cue gets a number, and <code>00:00:01.000</code> becomes <code>00:00:01,000</code>. Cue settings (align, position, line) and NOTE/STYLE blocks are dropped because SRT has no place for them.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq">
+    <h2 id="faq">FAQ</h2>
+    <details><summary>How do I convert VTT to SRT?</summary><p>Choose the .vtt file or paste its text, keep the target on SRT and press Download. The WEBVTT header is removed, cues are numbered and dots in timestamps become commas. Nothing is uploaded.</p></details>
+    <details><summary>What happens to NOTE, STYLE and cue settings?</summary><p>NOTE, STYLE and REGION blocks are skipped, and cue settings such as align, position and line are dropped because SRT cannot store them. Text and timing are kept.</p></details>
+    <details><summary>Are cue identifiers kept?</summary><p>Cues are renumbered 1, 2, 3 in time order as SRT expects, so original VTT identifiers are replaced.</p></details>
+    <details><summary>Do short timestamps like 01:02.500 work?</summary><p>Yes. WebVTT allows the hour part to be omitted; the converter writes full 00:01:02,500 timestamps in the SRT.</p></details>
+    <details><summary>Why do accented letters look wrong?</summary><p>The source file may not be UTF-8. Choose the matching Encoding before converting; the output is always UTF-8.</p></details>
+    <details><summary>Are my files uploaded?</summary><p>No. The conversion runs in your browser with JavaScript and your file never leaves your device.</p></details>
+  </section>
+  <section class="prose"><p>Related: <a href="./">Subtitle shifter, framerate and drift fixer</a>, <a href="srt-to-vtt-converter.html">SRT to VTT converter</a>, <a href="sbv-to-srt-converter.html">SBV to SRT converter</a>, <a href="srt-to-txt-converter.html">SRT to TXT</a>.</p></section>
+</main>
+<footer class="wrap foot"><p>Free, no sign-up, no tracking. Files stay on your device.</p></footer>
+<script src="subtitles.js"></script>
+<script src="convert.js"></script>
+</body>
+</html>

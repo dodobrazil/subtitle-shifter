@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extend Short Subtitle Durations (SRT, VTT) - Free, Private</title>
+<meta name="description" content="Extend short subtitle durations in SRT or VTT files: set a minimum duration and reading speed so cues stay on screen long enough, without overlapping the next one. Free, in your browser.">
+<link rel="canonical" href="https://dodobrazil.github.io/subtitle-shifter/extend-subtitle-duration.html">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make subtitles stay on screen longer?", "acceptedAnswer": {"@type": "Answer", "text": "Set a minimum duration (1 second is common) and a reading speed such as 17 characters per second, then press Extend. Cues that are too short get a later end time; start times never change."}}, {"@type": "Question", "name": "What is the minimum subtitle duration?", "acceptedAnswer": {"@type": "Answer", "text": "Most style guides use about 5/6 of a second to 1 second as the minimum. The default here is 1 second, and you can change it."}}, {"@type": "Question", "name": "Will extended cues overlap the next one?", "acceptedAnswer": {"@type": "Answer", "text": "No. A cue is only extended until the next cue starts, minus the gap you set (80 ms by default). If there is no room, the cue is extended as far as it can go and the status message tells you how many were limited."}}, {"@type": "Question", "name": "Does it ever shorten a cue?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cues that already meet the target are left untouched, and the maximum duration only caps how far a cue can be extended."}}, {"@type": "Question", "name": "How is the reading speed target used?", "acceptedAnswer": {"@type": "Answer", "text": "If you set characters per second, each cue is given at least its text length divided by that speed. Tags like \u003ci> and {\\an8} are not counted. Set it to 0 to use only the minimum duration."}}, {"@type": "Question", "name": "Is my file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and the file never leaves your device."}}]}</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>Extend Short Subtitle Durations</h1>
+  <p class="lead">Fix subtitles that flash by too fast. Set a minimum duration and a reading speed and short cues get a later end time, never overlapping the next cue. Runs in your browser; your file is never uploaded. To only measure reading speed, use the <a href="subtitle-reading-speed-checker.html">reading speed checker</a>.</p>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="c1">
+    <h2 id="c1">Extend subtitle durations</h2>
+    <div class="row">
+      <label>Min duration (s) <input type="number" id="minDur" value="1" min="0" max="10" step="0.1" style="width:5em"></label>
+      <label>Max duration (s) <input type="number" id="maxDur" value="7" min="1" max="20" step="0.5" style="width:5em"></label>
+      <label>Target chars/sec (0 = off) <input type="number" id="cps" value="17" min="0" max="40" step="1" style="width:4.5em"></label>
+      <label>Gap to next cue (ms) <input type="number" id="gap" value="80" min="0" max="1000" step="10" style="width:5em"></label>
+      <label>Encoding <select id="encoding"><option value="auto">Auto-detect</option></select></label>
+    </div>
+    <input type="file" id="file" accept=".srt,.vtt,.ass,.ssa,.txt,text/vtt,text/plain" aria-label="Subtitle file">
+    <textarea id="input" rows="8" spellcheck="false" placeholder="Paste subtitles here, or choose a file above" aria-label="Subtitles"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="apply" class="primary">Extend</button>
+      <button type="button" id="dl">Download</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <textarea id="output" rows="8" readonly spellcheck="false" aria-label="Extended subtitles"></textarea>
+  </section>
+
+  <section class="prose" aria-labelledby="how">
+    <h2 id="how">How to make short subtitles stay on screen longer</h2>
+    <ol>
+      <li>Load the subtitle file or paste it.</li>
+      <li>Set the minimum duration, the reading speed target and the gap to the next cue.</li>
+      <li>Press Extend, check the result, and download it.</li>
+    </ol>
+    <p>Example: a cue <code>Run!</code> shown for 400 ms becomes 1 second long. A 60-character cue shown for 2 seconds is 30 characters per second, too fast to read; at a 17 characters per second target it is extended to about 3.5 seconds, as long as the next cue leaves room.</p>
+    <p>Only end times change. Start times are kept, so sync is not affected. If the next cue starts too soon to extend fully, the cue is extended as far as it can go and the status message says how many were limited; those usually need to be merged or retimed by hand.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq">
+    <h2 id="faq">FAQ</h2>
+    <details><summary>How do I make subtitles stay on screen longer?</summary><p>Set a minimum duration (1 second is common) and a reading speed such as 17 characters per second, then press Extend. Cues that are too short get a later end time; start times never change.</p></details>
+    <details><summary>What is the minimum subtitle duration?</summary><p>Most style guides use about 5/6 of a second to 1 second as the minimum. The default here is 1 second, and you can change it.</p></details>
+    <details><summary>Will extended cues overlap the next one?</summary><p>No. A cue is only extended until the next cue starts, minus the gap you set (80 ms by default). If there is no room, the cue is extended as far as it can go and the status message tells you how many were limited.</p></details>
+    <details><summary>Does it ever shorten a cue?</summary><p>No. Cues that already meet the target are left untouched, and the maximum duration only caps how far a cue can be extended.</p></details>
+    <details><summary>How is the reading speed target used?</summary><p>If you set characters per second, each cue is given at least its text length divided by that speed. Tags like &lt;i&gt; and {\an8} are not counted. Set it to 0 to use only the minimum duration.</p></details>
+    <details><summary>Is my file uploaded anywhere?</summary><p>No. Everything runs in your browser and the file never leaves your device.</p></details>
+  </section>
+  <section class="prose"><p>Related: <a href="./">Subtitle shifter, framerate and drift fixer</a>, <a href="subtitle-reading-speed-checker.html">reading speed (CPS) checker</a>, <a href="rewrap-subtitle-lines.html">re-wrap long subtitle lines</a>, <a href="merge-short-subtitles.html">merge short subtitle lines</a>, <a href="merge-subtitle-files.html">merge two subtitle files</a>, <a href="split-subtitle-file.html">split a subtitle file</a>.</p></section>
+</main>
+<footer class="wrap foot"><p>Free, no sign-up, no tracking. Files stay on your device.</p></footer>
+<script src="subtitles.js"></script>
+<script src="extend.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge Short Subtitle Lines and Cues (SRT, VTT) - Free, Private</title>
+<meta name="description" content="Merge short subtitle cues into longer ones in SRT or VTT files: combine one-word lines, flashes and fragments that are close together. Free, in your browser, nothing uploaded.">
+<link rel="canonical" href="https://dodobrazil.github.io/subtitle-shifter/merge-short-subtitles.html">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I merge short subtitle lines?", "acceptedAnswer": {"@type": "Answer", "text": "Set what counts as short (under 1 second or under 12 characters by default), the longest pause allowed between cues and the longest merged text, then press Merge. Neighbouring cues that fit the limits are combined into one."}}, {"@type": "Question", "name": "Which cues get merged?", "acceptedAnswer": {"@type": "Answer", "text": "A cue is merged with the one after it when either of them is short, the pause between them is within your limit, and the combined text and duration stay within the maximum length (84 characters and 7 seconds). Cues that are long enough on their own are left alone."}}, {"@type": "Question", "name": "What happens to the timing?", "acceptedAnswer": {"@type": "Answer", "text": "The merged cue starts when the first cue starts and ends when the last one ends, so the sync of the rest of the file does not change."}}, {"@type": "Question", "name": "What happens to the text?", "acceptedAnswer": {"@type": "Answer", "text": "The text of the cues is joined with a line break. If a merged cue has long lines, run it through the re-wrap tool afterwards."}}, {"@type": "Question", "name": "Can it merge cues that are far apart?", "acceptedAnswer": {"@type": "Answer", "text": "Only if the pause is within your limit (0.5 seconds by default). Longer pauses usually mean a different scene or speaker, so they are never merged."}}, {"@type": "Question", "name": "Is my file uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything runs in your browser and the file never leaves your device."}}]}</script>
+</head>
+<body>
+<header class="wrap">
+  <h1>Merge Short Subtitle Lines</h1>
+  <p class="lead">Combine one-word lines and cues that flash by into longer, readable ones. Neighbouring short cues that are close together are merged into one. Runs in your browser; your file is never uploaded. To lengthen cues instead, use <a href="extend-subtitle-duration.html">extend durations</a>.</p>
+</header>
+<main class="wrap">
+  <section class="card" aria-labelledby="c1">
+    <h2 id="c1">Merge short subtitles</h2>
+    <div class="row">
+      <label>Short = under (s) <input type="number" id="minDur" value="1" min="0" max="5" step="0.1" style="width:5em"></label>
+      <label>or fewer than (chars) <input type="number" id="minChars" value="12" min="0" max="60" step="1" style="width:4.5em"></label>
+      <label>Max pause between (s) <input type="number" id="gapMax" value="0.5" min="0" max="5" step="0.1" style="width:5em"></label>
+      <label>Max merged length (chars) <input type="number" id="maxChars" value="84" min="20" max="200" step="1" style="width:5em"></label>
+      <label>Encoding <select id="encoding"><option value="auto">Auto-detect</option></select></label>
+    </div>
+    <input type="file" id="file" accept=".srt,.vtt,.ass,.ssa,.txt,text/vtt,text/plain" aria-label="Subtitle file">
+    <textarea id="input" rows="8" spellcheck="false" placeholder="Paste subtitles here, or choose a file above" aria-label="Subtitles"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button type="button" id="apply" class="primary">Merge</button>
+      <button type="button" id="dl">Download</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <textarea id="output" rows="8" readonly spellcheck="false" aria-label="Merged subtitles"></textarea>
+  </section>
+
+  <section class="prose" aria-labelledby="how">
+    <h2 id="how">How to combine short subtitle cues</h2>
+    <ol>
+      <li>Load the subtitle file or paste it.</li>
+      <li>Set what counts as short, the longest pause to bridge and the longest merged text.</li>
+      <li>Press Merge, check the result, and download it.</li>
+    </ol>
+    <p>Example: <code>Well,</code> (0.4 s) followed 200 ms later by <code>I don't know.</code> becomes a single two-line cue from the start of the first to the end of the second. Cues that are already long enough are never touched.</p>
+    <p>Merging never changes the start of the first cue or the end of the last, so the rest of the file stays in sync. If the result has long lines, use the <a href="rewrap-subtitle-lines.html">re-wrap tool</a>.</p>
+  </section>
+
+  <section class="prose" aria-labelledby="faq">
+    <h2 id="faq">FAQ</h2>
+    <details><summary>How do I merge short subtitle lines?</summary><p>Set what counts as short (under 1 second or under 12 characters by default), the longest pause allowed between cues and the longest merged text, then press Merge. Neighbouring cues that fit the limits are combined into one.</p></details>
+    <details><summary>Which cues get merged?</summary><p>A cue is merged with the one after it when either of them is short, the pause between them is within your limit, and the combined text and duration stay within the maximum length (84 characters and 7 seconds). Cues that are long enough on their own are left alone.</p></details>
+    <details><summary>What happens to the timing?</summary><p>The merged cue starts when the first cue starts and ends when the last one ends, so the sync of the rest of the file does not change.</p></details>
+    <details><summary>What happens to the text?</summary><p>The text of the cues is joined with a line break. If a merged cue has long lines, run it through the re-wrap tool afterwards.</p></details>
+    <details><summary>Can it merge cues that are far apart?</summary><p>Only if the pause is within your limit (0.5 seconds by default). Longer pauses usually mean a different scene or speaker, so they are never merged.</p></details>
+    <details><summary>Is my file uploaded anywhere?</summary><p>No. Everything runs in your browser and the file never leaves your device.</p></details>
+  </section>
+  <section class="prose"><p>Related: <a href="./">Subtitle shifter, framerate and drift fixer</a>, <a href="subtitle-reading-speed-checker.html">reading speed (CPS) checker</a>, <a href="extend-subtitle-duration.html">extend short subtitle durations</a>, <a href="rewrap-subtitle-lines.html">re-wrap long subtitle lines</a>, <a href="merge-subtitle-files.html">merge two subtitle files</a>, <a href="split-subtitle-file.html">split a subtitle file</a>.</p></section>
+</main>
+<footer class="wrap foot"><p>Free, no sign-up, no tracking. Files stay on your device.</p></footer>
+<script src="subtitles.js"></script>
+<script src="merge-short.js"></script>
+</body>
+</html>
